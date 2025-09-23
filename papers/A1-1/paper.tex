@@ -1,22 +1,42 @@
-\documentclass[]{lni}
-\usepackage{blindtext}
+% !TeX encoding = UTF-8
+% !TeX spellcheck = de_DE
+% !BIB program = biber
+
+\documentclass{lni}
+\addbibresource{example.bib}
+
 \begin{document}
-\title{Erster eingeladener Vortrag}
-\author[Vorname Nachname]
-{Vorname Nachname\footnote{Universität, Abteilung, Straße, Postleitzahl Ort,
-Land \email{emailaddress@author1}}}
-\startpage{11} % Beginn der Seitenzählung für diesen Beitrag / Start page
-\editor{Herausgeber et al.} % Names of Editors
-\booktitle{Name-der-Konferenz} % Name of book title
-\year{2017}
+%%% Mehrere Autoren werden durch \and voneinander getrennt.
+%%% Die Fußnote enthält die Adresse sowie eine E-Mail-Adresse.
+%%% Das optionale Argument (sofern angegeben) wird für die Kopfzeile verwendet.
+\title[Ein Kurztitel]{Ein sehr langer Titel über mehrere Zeilen mit sehr vielen Worten und noch mehr Buchstaben}
+%%%\subtitle{Untertitel / Subtitle} % falls benötigt
+\author[1]{Vorname1 Nachname1}{vorname1.name1@affiliation1.de}{0000-0000-0000-0000}
+\author[2]{Vorname2 Nachname2}{vorname2.name2@affiliation2.de}{0000-0000-0000-0000}
+\author[1]{Vorname3 Nachname3}{vorname3.name3@affiliation1.de}{0000-0000-0000-0000}
+\author[1]{Vorname4 Nachname4}{vorname4.name4@affiliation1.de}{0000-0000-0000-0000}%
+\affil[1]{Universität\\Abteilung\\Straße\\Postleitzahl Ort\\Land}
+\affil[2]{University\\Department\\Address\\Country}
 \maketitle
 
 \begin{abstract}
-Zusammenfassung / Some abstract
+Die \LaTeX-Klasse \texttt{lni} setzt die Layout-Vorgaben für Beiträge in LNI Konferenzbänden um.
+Dieses Dokument beschreibt ihre Verwendung und ist ein Beispiel für die entsprechende Darstellung.
+Der Abstract ist ein kurzer Überblick über die Arbeit der zwischen 70 und 150 Wörtern lang sein und das Wichtigste enthalten sollte.
+Die Formatierung erfolgt automatisch innerhalb des abstract-Bereichs.
 \end{abstract}
+
 \begin{keywords}
-Schlagwort1 \and Schlagwort2 %Keyword1 \and Keyword2
+LNI Guidelines \and \LaTeX\ Vorlage
 \end{keywords}
-\section{Überschrift}
-\blindtext
+
+\section{Demonstration}
+\label{sec:demös}
+
+Rekursive Referenz: \ref{sec:demös}
+
+Referenz mit Umlaut: \cite{Ümlaut}
+
+\printbibliography
+
 \end{document}
